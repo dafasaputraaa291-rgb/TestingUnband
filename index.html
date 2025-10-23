@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WhatsApp Unblock Appeal</title>
+    <style>
+        :root {
+            --primary-color: #25D366;
+            --secondary-color: #128C7E;
+            --dark-color: #075E54;
+            --light-color: #DCF8C6;
+            --danger-color: #dc3545;
+            --success-color: #28a745;
+            --text-color: #333;
+            --light-text: #666;
+            --border-color: #ddd;
+            --shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f5f5;
+            color: var(--text-color);
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        /* Header */
+        header {
+            text-align: center;
+            padding: 30px 0;
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: var(--shadow);
+            margin-bottom: 30px;
+        }
+        
+        .logo {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 15px;
+            background-color: var(--primary-color);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 40px;
+        }
+        
+        h1 {
+            color: var(--dark-color);
+            margin-bottom: 10px;
+        }
+        
+        .subtitle {
+            color: var(--light-text);
+            font-size: 18px;
+        }
+        
+        /* Status Section */
+        .status-section {
+            background-color: white;
+            border-radius: 10px;
+            padding: 25px;
+            box-shadow: var(--shadow);
+            margin-bottom: 30px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .status-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background-color: var(--danger-color);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            margin-right: 20px;
+            flex-shrink: 0;
+        }
+        
+        .status-text h2 {
+            color: var(--danger-color);
+            margin-bottom: 5px;
+        }
+        
+        /* Form Section */
+        .form-section {
+            background-color: white;
+            border-radius: 10px;
+            padding: 25px;
+            box-shadow: var(--shadow);
+            margin-bottom: 30px;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+        
+        input, textarea, select {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid var(--border-color);
+            border-radius: 5px;
+            font-size: 16px;
+            transition: border 0.3s;
+        }
+        
+        input:focus, textarea:focus, select:focus {
+            outline: none;
+            border-color: var(--primary-color);
+        }
+        
+        textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+        
+        .checkbox-group {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 20px;
+        }
+        
+        .checkbox-group input {
+            width: auto;
+            margin-right: 10px;
+            margin-top: 5px;
+        }
+        
+        .checkbox-group label {
+            font-weight: normal;
+        }
+        
+        .btn {
+            display: inline-block;
+            background-color: var(--primary-color);
+            color: white;
+            padding: 14px 30px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 600;
+            text-align: center;
+            transition: background-color 0.3s;
+            width: 100%;
+        }
+        
+        .btn:hover {
+            background-color: var(--secondary-color);
+        }
+        
+        .btn-secondary {
+            background-color: #EA4335;
+            margin-top: 10px;
+        }
+        
+        .btn-secondary:hover {
+            background-color: #d33426;
+        }
+        
+        /* Info Section */
+        .info-section {
+            background-color: white;
+            border-radius: 10px;
+            padding: 25px;
+            box-shadow: var(--shadow);
+            margin-bottom: 30px;
+        }
+        
+        .info-section h2 {
+            color: var(--dark-color);
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid var(--border-color);
+        }
+        
+        .info-item {
+            margin-bottom: 15px;
+            display: flex;
+        }
+        
+        .info-icon {
+            width: 24px;
+            height: 24px;
+            margin-right: 10px;
+            color: var(--secondary-color);
+            flex-shrink: 0;
+        }
+        
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 20px 0;
+            color: var(--light-text);
+            font-size: 14px;
+        }
+        
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .modal-content {
+            background-color: white;
+            padding: 30px;
+            border-radius: 10px;
+            max-width: 500px;
+            width: 90%;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+        
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        
+        .modal-close {
+            background: none;
+            border: none;
+            font-size: 24px;
+            cursor: pointer;
+            color: var(--light-text);
+        }
+        
+        .email-instructions {
+            background-color: #f9f9f9;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 15px 0;
+            border-left: 4px solid var(--primary-color);
+        }
+        
+        /* Responsive */
+        @media (max-width: 600px) {
+            .status-section {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .status-icon {
+                margin-right: 0;
+                margin-bottom: 15px;
+            }
+            
+            .container {
+                padding: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo">
+                <span>✆</span>
+            </div>
+            <h1>WhatsApp Unblock Appeal</h1>
+            <p class="subtitle">Ajukan banding untuk membuka blokir akun WhatsApp Anda</p>
+        </header>
+        
+        <section class="status-section">
+            <div class="status-icon">
+                <span>!</span>
+            </div>
+            <div class="status-text">
+                <h2>Akun WhatsApp Anda Diblokir</h2>
+                <p>Akun WhatsApp Anda telah diblokir karena diduga melanggar Ketentuan Layanan. Anda dapat mengajukan banding dengan mengisi formulir di bawah ini.</p>
+            </div>
+        </section>
+        
+        <section class="form-section">
+            <h2>Formulir Banding Unblock</h2>
+            <p style="margin-bottom: 20px;">Isi formulir berikut dengan informasi yang akurat. Banding Anda akan dikirim ke tim WhatsApp melalui email.</p>
+            
+            <form id="appealForm">
+                <div class="form-group">
+                    <label for="phone">Nomor Telepon WhatsApp (dengan kode negara)</label>
+                    <input type="tel" id="phone" name="phone" placeholder="Contoh: +628123456789" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="name">Nama Lengkap</label>
+                    <input type="text" id="name" name="name" placeholder="Masukkan nama lengkap Anda" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="email">Alamat Email Anda</label>
+                    <input type="email" id="email" name="email" placeholder="Masukkan alamat email aktif" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="appeal">Pesan Banding</label>
+                    <textarea id="appeal" name="appeal" placeholder="Jelaskan mengapa Anda merasa akun WhatsApp diblokir secara tidak sengaja. Berikan penjelasan yang jelas dan lengkap." required></textarea>
+                </div>
+                
+                <div class="checkbox-group">
+                    <input type="checkbox" id="agree" name="agree" required>
+                    <label for="agree">Saya menyatakan bahwa informasi yang saya berikan adalah benar dan akurat. Saya memahami bahwa pengajuan banding palsu dapat mengakibatkan konsekuensi lebih lanjut.</label>
+                </div>
+                
+                <button type="button" class="btn" id="sendEmailBtn">Kirim Banding via Email</button>
+                <button type="button" class="btn btn-secondary" id="manualEmailBtn">Instruksi Email Manual</button>
+            </form>
+        </section>
+        
+        <section class="info-section">
+            <h2>Informasi Penting</h2>
+            
+            <div class="info-item">
+                <div class="info-icon">ⓘ</div>
+                <div>
+                    <h3>Proses Banding</h3>
+                    <p>Banding Anda akan dikirim ke tim WhatsApp melalui email. Proses peninjauan biasanya memakan waktu 24-48 jam.</p>
+                </div>
+            </div>
+            
+            <div class="info-item">
+                <div class="info-icon">ⓘ</div>
+                <div>
+                    <h3>Alamat Email WhatsApp Support</h3>
+                    <p>Email resmi untuk banding WhatsApp: <strong>support@support.whatsapp.com</strong></p>
+                </div>
+            </div>
+            
+            <div class="info-item">
+                <div class="info-icon">ⓘ</div>
+                <div>
+                    <h3>Alasan Pemblokiran</h3>
+                    <p>WhatsApp dapat memblokir akun yang melanggar Ketentuan Layanan, seperti mengirim spam, pesan berbahaya, atau melakukan aktivitas mencurigakan lainnya.</p>
+                </div>
+            </div>
+            
+            <div class="info-item">
+                <div class="info-icon">ⓘ</div>
+                <div>
+                    <h3>Pencegahan</h3>
+                    <p>Untuk menghindari pemblokiran di masa depan, pastikan untuk tidak mengirim pesan massal ke kontak yang tidak dikenal atau menggunakan aplikasi WhatsApp tidak resmi.</p>
+                </div>
+            </div>
+        </section>
+        
+        <footer>
+            <p>Layanan ini tidak berafiliasi dengan WhatsApp Inc. Formulir ini membantu mengirim banding ke WhatsApp.</p>
+            <p>&copy; 2023 WhatsApp Unblock Appeal. Semua hak dilindungi.</p>
+        </footer>
+    </div>
+
+    <!-- Modal untuk instruksi email manual -->
+    <div class="modal" id="emailModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Instruksi Pengiriman Email Manual</h2>
+                <button class="modal-close" id="modalClose">&times;</button>
+            </div>
+            <p>Ikuti langkah-langkah berikut untuk mengirim banding secara manual:</p>
+            
+            <div class="email-instructions">
+                <p><strong>1.</strong> Buka aplikasi email Anda (Gmail, Outlook, dll.)</p>
+                <p><strong>2.</strong> Buat email baru dengan alamat tujuan:</p>
+                <p style="text-align: center; font-weight: bold; margin: 10px 0;">support@support.whatsapp.com</p>
+                <p><strong>3.</strong> Gunakan subjek: <strong>WhatsApp Unblock Appeal - [Nomor Telepon Anda]</strong></p>
+                <p><strong>4.</strong> Salin dan tempel teks banding berikut ke dalam badan email:</p>
+                <textarea id="emailTemplate" style="width: 100%; height: 150px; margin: 10px 0;" readonly></textarea>
+                <p><strong>5.</strong> Kirim email dan tunggu balasan dari tim WhatsApp.</p>
+            </div>
+            
+            <button class="btn" id="copyTemplateBtn">Salin Template</button>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('sendEmailBtn').addEventListener('click', function() {
+            // Ambil nilai form
+            const phone = document.getElementById('phone').value;
+            const name = document.getElementById('name').value;
+            const userEmail = document.getElementById('email').value;
+            const appeal = document.getElementById('appeal').value;
+            const agree = document.getElementById('agree').checked;
+            
+            // Validasi form
+            if (!phone || !name || !userEmail || !appeal || !agree) {
+                alert('Harap lengkapi semua field dan setujui persyaratan.');
+                return;
+            }
+            
+            // Format email
+            const subject = `WhatsApp Unblock Appeal - ${phone}`;
+            const body = `Kepada Tim WhatsApp Support,
+
+Saya ingin mengajukan banding untuk membuka blokir akun WhatsApp saya.
+
+Detail Akun:
+- Nama: ${name}
+- Nomor WhatsApp: ${phone}
+- Email: ${userEmail}
+
+Pesan Banding:
+${appeal}
+
+Saya menyatakan bahwa informasi di atas adalah benar dan akurat. Saya berharap tim WhatsApp dapat mempertimbangkan banding saya.
+
+Hormat saya,
+${name}`;
+
+            // Encode untuk URL
+            const encodedSubject = encodeURIComponent(subject);
+            const encodedBody = encodeURIComponent(body);
+            
+            // Buka klien email default
+            window.location.href = `mailto:support@support.whatsapp.com?subject=${encodedSubject}&body=${encodedBody}`;
+            
+            // Tampilkan konfirmasi
+            setTimeout(function() {
+                alert('Klien email telah dibuka. Jika tidak terbuka secara otomatis, silakan kirim email manual ke support@support.whatsapp.com dengan informasi yang telah Anda isi.');
+            }, 1000);
+        });
+        
+        // Modal untuk instruksi email manual
+        document.getElementById('manualEmailBtn').addEventListener('click', function() {
+            // Ambil nilai form untuk template
+            const phone = document.getElementById('phone').value || '[Nomor Telepon]';
+            const name = document.getElementById('name').value || '[Nama Lengkap]';
+            const userEmail = document.getElementById('email').value || '[Email Anda]';
+            const appeal = document.getElementById('appeal').value || '[Pesan Banding Anda]';
+            
+            // Buat template email
+            const template = `Kepada Tim WhatsApp Support,
+
+Saya ingin mengajukan banding untuk membuka blokir akun WhatsApp saya.
+
+Detail Akun:
+- Nama: ${name}
+- Nomor WhatsApp: ${phone}
+- Email: ${userEmail}
+
+Pesan Banding:
+${appeal}
+
+Saya menyatakan bahwa informasi di atas adalah benar dan akurat. Saya berharap tim WhatsApp dapat mempertimbangkan banding saya.
+
+Hormat saya,
+${name}`;
+            
+            document.getElementById('emailTemplate').value = template;
+            document.getElementById('emailModal').style.display = 'flex';
+        });
+        
+        // Tutup modal
+        document.getElementById('modalClose').addEventListener('click', function() {
+            document.getElementById('emailModal').style.display = 'none';
+        });
+        
+        // Salin template ke clipboard
+        document.getElementById('copyTemplateBtn').addEventListener('click', function() {
+            const templateText = document.getElementById('emailTemplate');
+            templateText.select();
+            document.execCommand('copy');
+            alert('Template telah disalin ke clipboard!');
+        });
+        
+        // Tutup modal jika klik di luar konten
+        window.addEventListener('click', function(event) {
+            const modal = document.getElementById('emailModal');
+            if (event.target === modal) {
+                modal.style.display = 'none';
+            }
+        });
+    </script>
+</body>
+</html>
